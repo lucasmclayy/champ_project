@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Onboarding Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f7f7f5;
+      --surface: #ffffff;
+      --ink: #111111;
+      --mid: #555555;
+      --faint: #999999;
+      --line: #d4d4d0;
+      --line-light: #e8e8e4;
+      --accent: #0055ff;
+      --accent-bg: #0055ff;
+      --accent-fg: #ffffff;
+      --green: #00a870;
+      --green-bg: #e6f7f0;
+      --warm-bg: #fffdf5;
+      --warm-border: #f0e8d4;
+      --sans: 'IBM Plex Sans', -apple-system, system-ui, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Full-width frame ── */
+    .frame {
+      width: 100%;
+      min-height: 100vh;
+    }
+
+    /* ── Top bar ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 48px;
+      background: var(--ink);
+      color: var(--surface);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .topbar-brand {
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .topbar-sep {
+      width: 1px;
+      height: 16px;
+      background: rgba(255,255,255,0.2);
+    }
+    .topbar-right {
+      display: flex;
+      gap: 20px;
+      color: rgba(255,255,255,0.5);
+    }
+    .topbar-right span { white-space: nowrap; }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 60px 40px 48px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 60px;
+      max-width: 1400px;
+      align-items: end;
+    }
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.0;
+      margin-bottom: 16px;
+    }
+    .hero .subtitle {
+      font-size: 18px;
+      color: var(--mid);
+      line-height: 1.55;
+      max-width: 56ch;
+      font-weight: 300;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .hero-stat {
+      background: var(--surface);
+      padding: 20px;
+    }
+    .hero-stat .label {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--faint);
+      margin-bottom: 6px;
+    }
+    .hero-stat .value {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .hero-stat .value.blue { color: var(--accent); }
+    .hero-stat .value.green { color: var(--green); }
+
+    /* ── Main content area ── */
+    .main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ── Two-column sections ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .two-col .col-label {
+      padding: 40px 32px 40px 0;
+      border-right: 1px solid var(--line);
+    }
+    .two-col .col-content {
+      padding: 40px 0 40px 40px;
+    }
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .section-num {
+      font-family: var(--mono);
+      font-size: 40px;
+      font-weight: 600;
+      color: var(--line);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .col-content h2 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+    .col-content p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink);
+      margin-bottom: 16px;
+      max-width: 68ch;
+    }
+    .col-content p.muted { color: var(--mid); }
+    .col-content p:last-child { margin-bottom: 0; }
+    .emphasis { font-weight: 600; }
+
+    /* ── Data callout (Bloomberg-style highlight bar) ── */
+    .data-bar {
+      display: flex;
+      align-items: stretch;
+      border: 1px solid var(--accent);
+      margin: 24px 0;
+      background: var(--surface);
+    }
+    .data-bar-accent {
+      width: 4px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .data-bar-content {
+      padding: 20px 24px;
+      flex: 1;
+    }
+    .data-bar .stat {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+    .data-bar .desc {
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.5;
+    }
+
+    /* ── Green data bar variant ── */
+    .data-bar.green {
+      border-color: var(--green);
+    }
+    .data-bar.green .data-bar-accent {
+      background: var(--green);
+    }
+    .data-bar.green .stat {
+      color: var(--green);
+    }
+
+    /* ── Pipeline (horizontal strip) ── */
+    .pipeline-wrap {
+      margin: 24px 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .pipeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .pipeline-header .ph-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--faint);
+      font-weight: 500;
+    }
+    .pipeline-header .ph-hint {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .pipe-step {
+      padding: 20px;
+      border-right: 1px solid var(--line);
+      position: relative;
+    }
+    .pipe-step:last-child { border-right: none; }
+    .pipe-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .pipe-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+    .pipe-desc {
+      font-size: 12px;
+      color: var(--mid);
+      line-height: 1.5;
+    }
+    .pipe-arrow {
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      transform: translateY(-50%) rotate(45deg);
+      background: var(--surface);
+      z-index: 2;
+    }
+
+    /* ── Project cards (Bloomberg tile grid) ── */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin: 24px 0;
+    }
+    .project-tile {
+      background: var(--surface);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-tile .pt-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    .project-tile h3 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+    .project-tile .pt-body {
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.55;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+    .project-tile .pt-learn {
+      font-size: 12px;
+      color: var(--ink);
+      font-weight: 500;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-light);
+      line-height: 1.5;
+    }
+    /* 5 tiles: 3 + 2, last two span */
+    .project-tile.wide {
+      grid-column: span 1;
+    }
+    .project-grid-bottom {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-top: 0;
+      margin-top: -1px;
+      margin-bottom: 24px;
+    }
+    .project-grid-bottom .project-tile { background: var(--surface); }
+
+    /* ── Timeline (horizontal ticker) ── */
+    .timeline-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--line);
+      background: var(--line);
+      margin: 24px 0;
+    }
+    .tl-cell {
+      background: var(--surface);
+      padding: 20px;
+      border-right: 1px solid var(--line);
+    }
+    .tl-cell:last-child { border-right: none; }
+    .tl-phase {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .tl-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+    .tl-desc {
+      font-size: 12px;
+      color: var(--mid);
+      line-height: 1.5;
+    }
+
+    /* ── Alert box ── */
+    .alert-box {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 20px 24px;
+      border: 1px solid var(--line);
+      background: var(--warm-bg);
+      margin: 24px 0;
+    }
+    .alert-box .alert-marker {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+    .alert-box p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink);
+      margin: 0;
+      max-width: none;
+    }
+
+    /* ── Sub-headings in content ── */
+    .sub-head {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-top: 28px;
+      margin-bottom: 8px;
+    }
+
+    /* ── Footer strip ── */
+    .footer-strip {
+      margin-top: 0;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .footer-strip p {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+    }
+
+    .bottom-bar {
+      padding: 16px 40px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--faint);
+      letter-spacing: 0.04em;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1100px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-stats { max-width: 400px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-grid-bottom { grid-template-columns: 1fr; }
+      .pipeline { grid-template-columns: 1fr 1fr; }
+      .pipe-step { border-bottom: 1px solid var(--line); }
+      .pipe-step:nth-child(2) { border-right: none; }
+      .pipe-arrow { display: none; }
+      .timeline-strip { grid-template-columns: 1fr 1fr; }
+      .tl-cell { border-bottom: 1px solid var(--line); }
+      .tl-cell:nth-child(2) { border-right: none; }
+    }
+    @media (max-width: 768px) {
+      .topbar { padding: 0 20px; }
+      .hero { padding: 40px 20px 32px; }
+      .hero h1 { font-size: 36px; }
+      .main { padding: 0 20px; }
+      .two-col { grid-template-columns: 1fr; }
+      .two-col .col-label {
+        padding: 32px 0 0 0;
+        border-right: none;
+        border-bottom: none;
+      }
+      .two-col .col-content { padding: 16px 0 32px 0; }
+      .pipeline { grid-template-columns: 1fr; }
+      .pipe-step { border-right: none; border-bottom: 1px solid var(--line); }
+      .pipe-step:last-child { border-bottom: none; }
+      .timeline-strip { grid-template-columns: 1fr; }
+      .tl-cell { border-right: none; }
+      .bottom-bar { padding: 16px 20px; flex-direction: column; gap: 4px; }
+    }
+
+    @media print {
+      .topbar { position: static; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="frame">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="topbar-brand">Onboarding Brief</span>
+      <div class="topbar-sep"></div>
+      <span>Sprint Protocol</span>
+    </div>
+    <div class="topbar-right">
+      <span>Duration: 7 Days</span>
+      <span>Output: Live URL + Repo</span>
+      <span>Feedback: 10+ Users</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <h1>Build something real.</h1>
+        <p class="subtitle">Your first project is to build a small, complete product of your own in a domain you already know well. Learn the full pipeline by shipping it. Everything else follows from that.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="label">Projects</div>
+          <div class="value blue">2–3</div>
+        </div>
+        <div class="hero-stat">
+          <div class="label">Per Build</div>
+          <div class="value">½–1 Day</div>
+        </div>
+        <div class="hero-stat">
+          <div class="label">Real Users</div>
+          <div class="value green">10+</div>
+        </div>
+        <div class="hero-stat">
+          <div class="label">Deliverable</div>
+          <div class="value">Shipped</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- 01 — THE APPROACH -->
+    <div class="two-col">
+      <div class="col-label">
+        <div class="section-num">01</div>
+        <div class="section-tag">Approach</div>
+        <div class="section-title">Build where you already have taste</div>
+      </div>
+      <div class="col-content">
+        <p>
+          When you build in an unfamiliar domain, your brain splits its effort between two hard problems at once: learning the technology and learning the subject matter. Domain confusion creates friction that looks like engineering struggle but is actually knowledge gap. You end up debugging your understanding of the problem rather than your understanding of the tools.
+        </p>
+        <p>
+          When you build in a domain you know — bars in Dunedin, courses at Otago, flats near campus — you can immediately tell whether the system is giving good outputs, because you already have the taste and judgment to evaluate them. You're not googling to figure out if a result makes sense. You know.
+        </p>
+
+        <div class="data-bar">
+          <div class="data-bar-accent"></div>
+          <div class="data-bar-content">
+            <div class="stat">100% of your cognitive load goes to the stack</div>
+            <div class="desc">When the domain is familiar, every problem you hit is a transferable engineering problem, not a research problem.</div>
+          </div>
+        </div>
+
+        <p>
+          That means every struggle you have during this project is a struggle with the actual skills we need you to have: data modelling, prompt design, user input flows, deployment. Nothing is wasted.
+        </p>
+      </div>
+    </div>
+
+    <!-- 02 — THE PATTERN -->
+    <div class="two-col">
+      <div class="col-label">
+        <div class="section-num">02</div>
+        <div class="section-tag">Architecture</div>
+        <div class="section-title">The pattern you're learning</div>
+      </div>
+      <div class="col-content">
+        <p>
+          Every product we build follows the same core loop. Your onboarding project should hit each piece:
+        </p>
+
+        <div class="pipeline-wrap">
+          <div class="pipeline-header">
+            <span class="ph-label">End-to-End Pipeline</span>
+            <span class="ph-hint">Every project, same loop →</span>
+          </div>
+          <div class="pipeline">
+            <div class="pipe-step">
+              <div class="pipe-num">01</div>
+              <div class="pipe-name">Intake</div>
+              <div class="pipe-desc">Take what the user already knows and structure it so the system can act on it. Their knowledge is the input, not a blank slate.</div>
+              <div class="pipe-arrow"></div>
+            </div>
+            <div class="pipe-step">
+              <div class="pipe-num">02</div>
+              <div class="pipe-name">Data</div>
+              <div class="pipe-desc">A small but real database you build and maintain. Structured enough to query, rich enough to be useful.</div>
+              <div class="pipe-arrow"></div>
+            </div>
+            <div class="pipe-step">
+              <div class="pipe-num">03</div>
+              <div class="pipe-name">Prompts</div>
+              <div class="pipe-desc">Adaptive logic that reasons differently for different users. Not one static template.</div>
+              <div class="pipe-arrow"></div>
+            </div>
+            <div class="pipe-step">
+              <div class="pipe-num">04</div>
+              <div class="pipe-name">Deploy</div>
+              <div class="pipe-desc">A real URL someone else can hit. Not a notebook. Not localhost.</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="muted">
+          It's the same loop the adversarial report builder uses when someone has a clear research question but needs multi-perspective synthesis to act on it. The domain changes. The pattern doesn't.
+        </p>
+      </div>
+    </div>
+
+    <!-- 03 — PROJECT OPTIONS -->
+    <div class="two-col">
+      <div class="col-label">
+        <div class="section-num">03</div>
+        <div class="section-tag">Pick two or three</div>
+        <div class="section-title">Project options</div>
+      </div>
+      <div class="col-content">
+        <p>
+          All of them teach the same core skills. Choose whichever domains you have the strongest opinions about — that's where your taste will be most useful.
+        </p>
+        <p>
+          Better yet, pick two or three and run them in parallel. In our real work you'll almost always have multiple products at different stages — one in data modelling, another mid-prompt iteration, another waiting on user feedback. Learning to context-switch between projects, carry lessons from one build into another, and manage parallel workstreams is a skill in itself. You'll find that solving a prompt problem on the bar finder gives you an idea for the course selector, or that a data structure you built for one project maps cleanly onto another. That cross-pollination is exactly how a small team ships fast.
+        </p>
+
+        <div class="data-bar green">
+          <div class="data-bar-accent"></div>
+          <div class="data-bar-content">
+            <div class="stat">Parallel builds train parallel thinking</div>
+            <div class="desc">Running multiple projects teaches you to carry patterns between problems, manage competing priorities, and spot reusable structure — the daily reality of working on a small product team.</div>
+          </div>
+        </div>
+
+        <div class="project-grid">
+          <div class="project-tile">
+            <div class="pt-tag">Fuzzy → Structured</div>
+            <h3>Which Bar in Dunedin?</h3>
+            <div class="pt-body">Recommends bars based on preferences and context. Database of vibe, price, hours, specialties, noise, food, location. Handles inputs like "somewhere quiet for a first date on a Tuesday."</div>
+            <div class="pt-learn">Data is messy in useful ways. Hours change seasonally, vibe shifts by night. You encode subjective qualities into queryable structure.</div>
+          </div>
+          <div class="project-tile">
+            <div class="pt-tag">Constraints + Preferences</div>
+            <h3>Course & Major Selector at Otago</h3>
+            <div class="pt-body">Helps students choose courses based on effort level, career goals, interests, schedule constraints. Real Otago catalogue data — prerequisites, workload, assessment types, timetable clashes.</div>
+            <div class="pt-learn">Hard constraints layered on soft preferences. Prerequisites and timetable conflicts meet "I want something creative." Handle both.</div>
+          </div>
+          <div class="project-tile">
+            <div class="pt-tag">Tradeoff Navigation</div>
+            <h3>Dunedin Flat Finder</h3>
+            <div class="pt-body">A tool for students hunting flats. Neighbourhoods, prices, campus proximity, insulation, landlord signals, transport. "Close to campus but not too studenty."</div>
+            <div class="pt-learn">The prompt layer surfaces and navigates tradeoffs. Doesn't just filter — helps users understand what they're giving up.</div>
+          </div>
+        </div>
+        <div class="project-grid-bottom">
+          <div class="project-tile">
+            <div class="pt-tag">Constraint Validation</div>
+            <h3>Otago Tramping Trip Planner</h3>
+            <div class="pt-body">Trip recommender for South Island tracks. Inputs: fitness, days, gear, season, transport. Outputs: recommended track, prep checklist, weather, backup options.</div>
+            <div class="pt-learn">The system validates, not just suggests. You can't recommend the Routeburn in winter to someone with no alpine experience. It has to say no.</div>
+          </div>
+          <div class="project-tile">
+            <div class="pt-tag">Data + Generative</div>
+            <h3>"What Should I Cook" on a Budget</h3>
+            <div class="pt-body">Meal planner combining what's cheap at Countdown/Pak'nSave with dietary needs, skill level, equipment. Generates meal plans with recipes and substitutions.</div>
+            <div class="pt-learn">Combining structured data (prices, ingredients) with generative output (recipes, substitutions). Grounding LLM output in real data.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 — SCHEDULE -->
+    <div class="two-col">
+      <div class="col-label">
+        <div class="section-num">04</div>
+        <div class="section-tag">Schedule</div>
+        <div class="section-title">One week, your pace</div>
+      </div>
+      <div class="col-content">
+        <p>
+          The phases below are a sequence, not a speed limit. Each project is a half-day to full-day build once you know what you're doing. Someone moving fast could ship a first project by end of day two and have two more in flight by midweek. The week gives you room to iterate and get feedback, but don't mistake it for how long the work takes.
+        </p>
+
+        <div class="timeline-strip">
+          <div class="tl-cell">
+            <div class="tl-phase">Phase 1</div>
+            <div class="tl-name">Domain & Data Model</div>
+            <div class="tl-desc">Pick your projects. Sketch the data model. Define what fields matter and why. A few hours, not a day.</div>
+          </div>
+          <div class="tl-cell">
+            <div class="tl-phase">Phase 2</div>
+            <div class="tl-name">Build the Database</div>
+            <div class="tl-desc">Populate it. JSON, SQLite, whatever works. Real data, not placeholders. Half a day per project.</div>
+          </div>
+          <div class="tl-cell">
+            <div class="tl-phase">Phase 3</div>
+            <div class="tl-name">Prompt Chain & Flow</div>
+            <div class="tl-desc">Intake, prompt logic, output formatting. This is where the real thinking lives. Iterate fast.</div>
+          </div>
+          <div class="tl-cell">
+            <div class="tl-phase">Phase 4</div>
+            <div class="tl-name">Deploy, Ship & Feedback</div>
+            <div class="tl-desc">Ship it. Send to 10+ people. Collect feedback. Make changes. Walk us through every decision.</div>
+          </div>
+        </div>
+
+        <div class="data-bar">
+          <div class="data-bar-accent"></div>
+          <div class="data-bar-content">
+            <div class="stat">A single project can collapse into a half-day</div>
+            <div class="desc">The phases overlap. Once you've done one, the second and third go faster because you're reusing patterns. That acceleration is the point.</div>
+          </div>
+        </div>
+
+        <div class="alert-box">
+          <div class="alert-marker">Required</div>
+          <p>
+            <span class="emphasis">The user feedback step is not optional.</span> Shipping to real people is where you find out what your prompts actually do versus what you thought they'd do. The gap between those two things is the most useful information you'll get all week. We want to see what you learned from it and how you adapted.
+          </p>
+        </div>
+
+        <div class="alert-box">
+          <div class="alert-marker">Standard</div>
+          <p>
+            <span class="emphasis">The deliverable is a product someone would actually want to use.</span> That means it works end-to-end, it looks and feels considered, and you can walk us through every decision. The walkthrough is where the real learning happens — we'll show you how your decisions map to patterns in our actual products.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 — STANDARDS -->
+    <div class="two-col">
+      <div class="col-label">
+        <div class="section-num">05</div>
+        <div class="section-tag">Standards</div>
+        <div class="section-title">Polish matters</div>
+      </div>
+      <div class="col-content">
+        <p>
+          If it doesn't feel finished, it's not finished. Polish isn't a nice-to-have you add at the end — it's how you show you understand what the user actually experiences. A confusing label, a broken layout, a response that's technically correct but hard to read — those aren't cosmetic problems, they're product problems. The time you spend making it feel right is a huge part of the work and we're reviewing it accordingly.
+        </p>
+      </div>
+    </div>
+
+    <!-- 06 — WHY THIS WORKS -->
+    <div class="two-col">
+      <div class="col-label">
+        <div class="section-num">06</div>
+        <div class="section-tag">Long game</div>
+        <div class="section-title">Why this works</div>
+      </div>
+      <div class="col-content">
+        <p>
+          This project isn't busywork and it isn't a test. It's a compressed version of how we think about product development, and the habits it builds will compound over time.
+        </p>
+
+        <div class="sub-head">You develop taste before complexity</div>
+        <p>
+          By building in a domain you know, you train yourself to evaluate outputs with genuine judgment from day one. When you later move to domains where the stakes are higher and your intuition is thinner, you'll already have the reflex of asking "is this output actually good, or does it just look good?" That reflex is the single most valuable thing an AI product builder can have. LLMs are fluent enough to sound right even when they're wrong. You need the muscle memory to catch that.
+        </p>
+
+        <div class="sub-head">You learn the full loop, not isolated skills</div>
+        <p>
+          Reading documentation teaches you components. Building a product teaches you how they connect. The moment you have to figure out why your prompt works in testing but fails when a real user gives unexpected input, you learn more about prompt engineering than a week of tutorials would teach. The moment you have to decide between SQLite and a JSON file, you learn more about data modelling than any architecture diagram. Every decision in this project has a direct analogue in our real products.
+        </p>
+
+        <div class="data-bar green">
+          <div class="data-bar-accent"></div>
+          <div class="data-bar-content">
+            <div class="stat">1 shipped product > 10 tutorials</div>
+            <div class="desc">The gap between understanding a concept and deploying it is where all the real knowledge lives.</div>
+          </div>
+        </div>
+
+        <div class="sub-head">You build a reference you can return to</div>
+        <p>
+          Six months from now, when you're deep in our codebase and need to prototype a new feature, you'll have a small, complete project you built entirely yourself that you can reference. You'll know exactly how each piece works because you built each piece. That's worth more than any boilerplate template.
+        </p>
+
+        <div class="sub-head">You become a better collaborator faster</div>
+        <p>
+          After this project, when we're discussing architecture decisions or debating prompt strategies for a real product, you won't be listening from the outside. You'll have opinions grounded in experience. You'll know what it feels like when a prompt chain breaks, when a data model is too rigid, when a user flow has too many steps. That shared vocabulary is what makes a small team fast.
+        </p>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-strip">
+      <p>Welcome to the team. Now go build something.</p>
+    </div>
+
+  </div>
+
+  <div class="bottom-bar">
+    <span>Onboarding Sprint Protocol v1.0</span>
+    <span>Confidential</span>
+  </div>
+
+</div>
+</body>
+</html>
